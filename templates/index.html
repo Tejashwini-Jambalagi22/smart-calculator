@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="sheet">
+    <h1>Smart Calculator</h1>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="sci" aria-selected="true">Scientific</button>
+      <button class="tab" role="tab" data-tab="area" aria-selected="false">Area</button>
+      <button class="tab" role="tab" data-tab="scale" aria-selected="false">Scale</button>
+    </div>
+
+    <!-- Scientific -->
+    <section id="sci" class="panel active">
+      <div class="screen">
+        <input id="expr" type="text" placeholder="sin(30) + 2^3" autocomplete="off" aria-label="Expression">
+        <div id="sci-result" class="result" aria-live="polite">0</div>
+      </div>
+      <div class="row">
+        <label class="inline">Angles
+          <select id="mode"><option value="deg">Degrees</option><option value="rad">Radians</option></select>
+        </label>
+        <button class="ghost" id="clear">Clear</button>
+      </div>
+      <div class="keys" id="keys"></div>
+      <p id="sci-error" class="error" role="alert"></p>
+      <h2>History</h2>
+      <ul id="history" class="history"><li class="empty">Your calculations will appear here.</li></ul>
+    </section>
+
+    <!-- Area -->
+    <section id="area" class="panel">
+      <label>Shape <select id="shape"></select></label>
+      <div id="shape-fields" class="fields"></div>
+      <button class="primary" id="area-go">Calculate area</button>
+      <div class="result" id="area-result" aria-live="polite"></div>
+      <p id="area-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- Scale -->
+    <section id="scale" class="panel">
+      <div class="fields">
+        <label>Scale 1 :
+          <input id="ratio" type="number" min="0" step="any" value="100">
+        </label>
+        <label>Convert
+          <select id="direction">
+            <option value="to_real">Drawing length to real length</option>
+            <option value="to_drawing">Real length to drawing length</option>
+          </select>
+        </label>
+        <label>Length <input id="value" type="number" min="0" step="any" placeholder="5"></label>
+        <label>From unit <select id="from_unit" class="unit"></select></label>
+        <label>To unit <select id="to_unit" class="unit"></select></label>
+      </div>
+      <button class="primary" id="scale-go">Calculate</button>
+      <div class="result" id="scale-result" aria-live="polite"></div>
+      <p id="scale-note" class="note"></p>
+      <p id="scale-error" class="error" role="alert"></p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
